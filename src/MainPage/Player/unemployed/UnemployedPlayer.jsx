@@ -1,46 +1,46 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { FaFlag, FaRegUser } from 'react-icons/fa';
 
-const UnemployedPlayer = ({ player }) => {
-    const [isSelected, setisSelected] = useState(false);
+const UnemployedPlayer = ({ player, selectedPlayers, onSelectPlayer }) => {
     return (
-        <div>
         <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
-            {player.map((player) => (
-                <div key={player.playerName} className="card bg-base-100 shadow-sm">
-                    <figure>
-                        <img
-                            src={player.playerimg}
-                            alt={player.playerName}
-                        />
-                    </figure>
-                    <div className="card-body">
-                        <h2 className="card-title">
-                            <FaRegUser /> {player.playerName}
-                        </h2>
-
-                        <div className='flex justify-between gap-2 items-center'>
-                            <div className='flex items-center gap-2'>
-                                <FaFlag />
-                                <p>{player.playerCountry}</p>
+            {player.map((p) => {
+                const isSelected = selectedPlayers.find(s => s.playerName === p.playerName);
+                return (
+                    <div key={p.playerName} className="card bg-base-100 shadow-sm">
+                        <figure>
+                            <img src={p.playerimg} alt={p.playerName} />
+                        </figure>
+                        <div className="card-body">
+                            <h2 className="card-title">
+                                <FaRegUser /> {p.playerName}
+                            </h2>
+                            <div className='flex justify-between gap-2 items-center'>
+                                <div className='flex items-center gap-2'>
+                                    <FaFlag />
+                                    <p>{p.playerCountry}</p>
+                                </div>
+                                <button className='btn btn-sm'>{p.playerType}</button>
                             </div>
-                            <button className='btn btn-sm'>{player.playerType}</button>
-                        </div>
-
-                        <div className='divider'></div>
-                        <h2 className='font-bold'>Rating: ⭐ {player.rating}</h2>
-                        <div className='flex justify-between gap-4 font-bold'>
-                            <p>{player.battingStyle}</p>
-                            <p className='text-right'>{player.bowlingStyle}</p>
-                        </div>
-                        <div className="card-actions justify-between items-center">
-                            <p className='font-semibold'>💰 ${player.price.toLocaleString()}</p>
-                            <button className="btn btn-primary" onClick={() => setisSelected(true)}>{isSelected ? "Selected" : "Choose Player"}</button>
+                            <div className='divider'></div>
+                            <h2 className='font-bold'>Rating: ⭐ {p.rating}</h2>
+                            <div className='flex justify-between gap-4 font-bold'>
+                                <p>{p.battingStyle}</p>
+                                <p className='text-right'>{p.bowlingStyle}</p>
+                            </div>
+                            <div className="card-actions justify-between items-center">
+                                <p className='font-semibold'>💰 ${p.price.toLocaleString()}</p>
+                                <button
+                                    className={`btn ${isSelected ? 'btn-disabled' : 'btn-primary'}`}
+                                    onClick={() => !isSelected && onSelectPlayer(p)}
+                                    disabled={!!isSelected}>
+                                    {isSelected ? 'Selected' : 'Choose Player'}
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            ))}
-        </div>
+                );
+            })}
         </div>
     );
 };
