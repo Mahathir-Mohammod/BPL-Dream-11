@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FaFlag, FaRegUser } from 'react-icons/fa';
 
 const UnemployedPlayer = ({ player }) => {
+    const [isSelected, setisSelected] = useState(false);
     return (
         <div>
-        <div className='grid grid-cols-3 gap-4'>
+        <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
             {player.map((player) => (
                 <div key={player.playerName} className="card bg-base-100 shadow-sm">
                     <figure>
@@ -34,7 +35,7 @@ const UnemployedPlayer = ({ player }) => {
                         </div>
                         <div className="card-actions justify-between items-center">
                             <p className='font-semibold'>💰 ${player.price.toLocaleString()}</p>
-                            <button className="btn btn-primary">Choose Player</button>
+                            <button className="btn btn-primary" onClick={() => setisSelected(true)}>{isSelected ? "Selected" : "Choose Player"}</button>
                         </div>
                     </div>
                 </div>
