@@ -1,9 +1,9 @@
 import React from 'react';
 import { FaFlag, FaRegUser } from 'react-icons/fa';
 
-const UnemployedPlayer = ({ player, selectedPlayers, onSelectPlayer }) => {
+const UnemployedPlayer = ({ player, selectedPlayers, onSelectPlayer, setCoin }) => {
     return (
-        <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
+        <div className='grid grid-cols-1 md:grid-cols-3 gap-4' >
             {player.map((p) => {
                 const isSelected = selectedPlayers.find(s => s.playerName === p.playerName);
                 return (
@@ -32,9 +32,14 @@ const UnemployedPlayer = ({ player, selectedPlayers, onSelectPlayer }) => {
                                 <p className='font-semibold'>💰 ${p.price.toLocaleString()}</p>
                                 <button
                                     className={`btn ${isSelected ? 'btn-disabled' : 'btn-primary'}`}
-                                    onClick={() => !isSelected && onSelectPlayer(p)}
+                                    onClick={() => {
+                                        if (!isSelected) {
+                                            onSelectPlayer(p);
+                                            setCoin(prev => prev - p.price); 
+                                        }
+                                    }}
                                     disabled={!!isSelected}>
-                                    {isSelected ? 'Selected' : 'Choose Player'}
+                                    {isSelected ? ' Selected' : 'Choose Player'}
                                 </button>
                             </div>
                         </div>
