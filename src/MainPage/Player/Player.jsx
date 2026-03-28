@@ -2,7 +2,7 @@ import React, { use, useState } from 'react';
 import UnemployedPlayer from './unemployed/UnemployedPlayer';
 import EmployedPlayer from './Employed/EmployedPlayer';
 
-const Player = ({ playerPromise , setCoin}) => {
+const Player = ({ playerPromise, setCoin, Coin }) => {
     const data = use(playerPromise);
     const [SelectedType, setSelectedType] = useState("Available");
     const [selectedPlayers, setSelectedPlayers] = useState([]);
@@ -34,13 +34,16 @@ const Player = ({ playerPromise , setCoin}) => {
                     </button>
                 </div>
             </div>
+
             {SelectedType === "Available"
                 ? <UnemployedPlayer
                     player={data}
                     selectedPlayers={selectedPlayers}
-                    onSelectPlayer={handleSelectPlayer} setCoin = {setCoin}
+                    onSelectPlayer={handleSelectPlayer}
+                    setCoin={setCoin}
+                    Coin={Coin}
                   />
-                : <EmployedPlayer selectedPlayers={selectedPlayers} />} 
+                : <EmployedPlayer selectedPlayers={selectedPlayers} />}
         </div>
     );
 };

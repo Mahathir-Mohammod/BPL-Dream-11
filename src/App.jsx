@@ -11,15 +11,14 @@ const fetchPlayer = async() => {
 
 function App() {
   const playerPromise = fetchPlayer();
-  
-  const [Coin, setCoin] = useState(99999999999999)
+  const [Coin, setCoin] = useState(5000000)
 
   return (
     <>
-      <Navber Coin = {Coin}></Navber>
-      <Hero></Hero>
-      <Suspense fallback = {<span className="loading loading-dots loading-xl"></span>}>
-      <Player playerPromise={playerPromise} setCoin = {setCoin}></Player>
+      <Navber Coin={Coin} />
+      <Hero />
+      <Suspense fallback={<span className="loading loading-dots loading-xl"></span>}>
+        <Player playerPromise={playerPromise} setCoin={setCoin} Coin={Coin} />
       </Suspense>
     </>
   )
